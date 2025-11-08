@@ -23,8 +23,8 @@ class AppViewModel : ViewModel() {
             currentState.copy(
                 currentCategory = category,
                 currentCategoryPlaces = places,
-                currentPlace = places.first(), // Selecciona el primer lugar de esa categoría por defecto
-                isShowingHomepage = false // Ya no está en la "home"
+                currentPlace = places.firstOrNull(),
+                isShowingHomepage = false
             )
         }
     }
@@ -34,7 +34,7 @@ class AppViewModel : ViewModel() {
         _uiState.update { currentState ->
             currentState.copy(
                 currentPlace = place,
-                isShowingHomepage = false // Muestra el detalle
+                isShowingHomepage = false
             )
         }
     }
@@ -43,7 +43,7 @@ class AppViewModel : ViewModel() {
     fun navigateToPlacesList() {
         _uiState.update { currentState ->
             currentState.copy(
-                currentPlace = currentState.currentCategoryPlaces.first() // Resetea al primer lugar
+                currentPlace = currentState.currentCategoryPlaces.firstOrNull()
             )
         }
     }
@@ -52,7 +52,7 @@ class AppViewModel : ViewModel() {
     fun navigateToCategoryList() {
         _uiState.update { currentState ->
             currentState.copy(
-                isShowingHomepage = true // Vuelve a mostrar la "home" de categorías
+                isShowingHomepage = true
             )
         }
     }
