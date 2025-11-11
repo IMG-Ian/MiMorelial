@@ -6,7 +6,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.example.mimorelial.data.CategoryType
 import com.example.mimorelial.data.Place
-import androidx.compose.foundation.layout.weight
 
 @Composable
 fun AppScreenExpanded(
